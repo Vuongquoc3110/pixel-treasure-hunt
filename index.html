@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description"
+        content="Truy Tìm Kho Báu - Game pixel art phiêu lưu truy tìm kho báu huyền thoại qua 3 tầng hầm ngục tối nguy hiểm.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0a0a1a">
+    <title>🏴‍☠️ Truy Tìm Kho Báu - Pixel Treasure Hunt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading">
+        <h1>🏴‍☠️ ĐANG TẢI...</h1>
+        <div class="loading-bar">
+            <div class="loading-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="vignette"></div>
+
+        <!-- Mobile Controls -->
+        <div id="mobile-controls">
+            <!-- D-Pad -->
+            <div id="dpad">
+                <button class="dpad-btn" id="dpad-up" data-dir="up">▲</button>
+                <button class="dpad-btn" id="dpad-left" data-dir="left">◀</button>
+                <button class="dpad-btn" id="dpad-center"></button>
+                <button class="dpad-btn" id="dpad-right" data-dir="right">▶</button>
+                <button class="dpad-btn" id="dpad-down" data-dir="down">▼</button>
+            </div>
+            <!-- Action Buttons -->
+            <div id="action-buttons">
+                <button class="action-btn" id="btn-attack" data-action="attack">⚔️</button>
+                <button class="action-btn" id="btn-interact" data-action="interact">🤝</button>
+                <button class="action-btn" id="btn-skill1" data-action="skill1">①</button>
+                <button class="action-btn" id="btn-skill2" data-action="skill2">②</button>
+                <button class="action-btn" id="btn-skill3" data-action="skill3">③</button>
+            </div>
+            <!-- Top Buttons -->
+            <div id="mobile-top-buttons">
+                <button class="mobile-top-btn" id="btn-inventory" data-action="inventory">🎒</button>
+                <button class="mobile-top-btn" id="btn-skilltree" data-action="skilltree">⬆️</button>
+                <button class="mobile-top-btn" id="btn-fullscreen" data-action="fullscreen">⛶</button>
+                <button class="mobile-top-btn" id="btn-back" data-action="back">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="controls-hint">
+        WASD: Di chuyển | E/Space: Tương tác | X/J: Tấn công | I: Túi đồ | 1/2/3: Chiêu | K: Nâng cấp | F: Toàn màn hình
+    </div>
+
+    <!-- Scripts (order matters) -->
+    <script src="js/sprites.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/classes.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/game.js"></script>
+
+    <script>
+        // Hide loading screen after everything loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1800);
+        });
+    </script>
+</body>
+
+</html>

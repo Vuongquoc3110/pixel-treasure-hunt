@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Press Start 2P', monospace;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a1a;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    image-rendering: -moz-crisp-edges;
+    cursor: pointer;
+    touch-action: none;
+}
+
+/* CRT Scanline effect */
+#game-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.05) 0px,
+            rgba(0, 0, 0, 0.05) 1px,
+            transparent 1px,
+            transparent 3px);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Vignette effect */
+#vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center,
+            transparent 50%,
+            rgba(0, 0, 0, 0.4) 100%);
+    pointer-events: none;
+    z-index: 11;
+}
+
+/* ============= MOBILE CONTROLS ============= */
+#mobile-controls {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    pointer-events: none;
+}
+
+/* Show on touch devices */
+@media (hover: none) and (pointer: coarse) {
+    #mobile-controls {
+        display: block;
+    }
+
+    #controls-hint {
+        display: none;
+    }
+}
+
+/* D-Pad */
+#dpad {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    display: grid;
+    grid-template-columns: 56px 56px 56px;
+    grid-template-rows: 56px 56px 56px;
+    gap: 4px;
+    pointer-events: auto;
+}
+
+.dpad-btn {
+    width: 56px;
+    height: 56px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    background: rgba(30, 30, 60, 0.65);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    transition: background 0.1s, border-color 0.1s;
+}
+
+.dpad-btn:active {
+    background: rgba(80, 80, 140, 0.7);
+    border-color: rgba(255, 215, 0, 0.6);
+}
+
+#dpad-center {
+    border: none;
+    background: rgba(30, 30, 60, 0.3);
+    border-radius: 50%;
+}
+
+#dpad-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#dpad-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#dpad-center {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#dpad-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+#dpad-down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+/* Action Buttons */
+#action-buttons {
+    position: absolute;
+    bottom: 25px;
+    right: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 180px;
+    justify-content: flex-end;
+    pointer-events: auto;
+}
+
+.action-btn {
+    width: 60px;
+    height: 60px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(30, 30, 60, 0.65);
+    color: white;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    transition: background 0.1s, border-color 0.1s, transform 0.1s;
+}
+
+.action-btn:active {
+    background: rgba(80, 80, 140, 0.7);
+    border-color: rgba(255, 215, 0, 0.6);
+    transform: scale(0.92);
+}
+
+#btn-attack {
+    border-color: rgba(255, 68, 68, 0.5);
+}
+
+#btn-interact {
+    border-color: rgba(68, 255, 68, 0.5);
+}
+
+#btn-skill1,
+#btn-skill2,
+#btn-skill3 {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+    border-color: rgba(100, 100, 255, 0.5);
+}
+
+/* Top Buttons */
+#mobile-top-buttons {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+}
+
+.mobile-top-btn {
+    width: 42px;
+    height: 42px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(30, 30, 60, 0.6);
+    color: white;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+}
+
+.mobile-top-btn:active {
+    background: rgba(80, 80, 140, 0.7);
+    border-color: rgba(255, 215, 0, 0.6);
+}
+
+/* Controls overlay */
+#controls-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 8px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity 0.5s;
+}
+
+#controls-hint:hover {
+    opacity: 0;
+}
+
+/* Loading screen */
+#loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: opacity 0.5s;
+}
+
+#loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#loading h1 {
+    color: #FFD700;
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.loading-bar {
+    width: 200px;
+    height: 10px;
+    background: #1a1a2e;
+    border: 2px solid #FFD700;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFD700, #FF8C00);
+    width: 0%;
+    animation: loadingAnim 1.5s ease-in-out forwards;
+    border-radius: 3px;
+}
+
+@keyframes loadingAnim {
+    0% {
+        width: 0%;
+    }
+
+    50% {
+        width: 70%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+/* Fullscreen */
+:fullscreen #game-container,
+:-webkit-full-screen #game-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* Safe area for notch phones */
+@supports (padding: env(safe-area-inset-bottom)) {
+    #dpad {
+        bottom: calc(25px + env(safe-area-inset-bottom));
+        left: calc(20px + env(safe-area-inset-left));
+    }
+
+    #action-buttons {
+        bottom: calc(25px + env(safe-area-inset-bottom));
+        right: calc(20px + env(safe-area-inset-right));
+    }
+
+    #mobile-top-buttons {
+        top: calc(10px + env(safe-area-inset-top));
+        right: calc(10px + env(safe-area-inset-right));
+    }
+}
+
+::selection {
+    background: #FFD700;
+    color: #0a0a1a;
+}
